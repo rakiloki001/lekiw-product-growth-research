@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PRODUCT}} · 海外增长调研</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1a1f2b; --muted:#5b6577;
+    --line:#e3e7ee; --accent:#3b6ef5; --accent2:#10b3a3;
+    --hi:#e23b54; --mid:#f5a623; --lo:#9aa3b2;
+    --shadow:0 1px 3px rgba(20,30,60,.06),0 6px 18px rgba(20,30,60,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 22px 64px}
+  header.hero{background:linear-gradient(135deg,#3b6ef5,#10b3a3);color:#fff;border-radius:18px;
+    padding:30px 30px 26px;box-shadow:var(--shadow)}
+  header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.3px}
+  header.hero .meta{opacity:.92;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+  header.hero .meta b{font-weight:600}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 26px;margin-top:22px;box-shadow:var(--shadow)}
+  h2{font-size:18px;margin:0 0 16px;display:flex;align-items:center;gap:9px}
+  h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .summary{font-size:15px;color:var(--muted)}
+  /* pillar cards */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .pcard{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fafbfc}
+  .pcard .ph{font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pcard .pn{font-size:12.5px;color:var(--muted);margin-top:6px}
+  /* timeline */
+  .tl{position:relative;margin-left:8px;padding-left:26px;border-left:2px solid var(--line)}
+  .tl-item{position:relative;margin:0 0 20px}
+  .tl-item::before{content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent)}
+  .tl-item.p1::before{border-color:#8b5cf6}
+  .tl-item.p2::before{border-color:#3b6ef5}
+  .tl-item.p3::before{border-color:#10b3a3}
+  .tl-item.p4::before{border-color:#f5a623}
+  .tl-date{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  .tl-title{font-weight:600;font-size:15px;margin:2px 0}
+  .tl-detail{font-size:14px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;background:#eef2ff;color:#3b6ef5;margin-left:6px;vertical-align:middle}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;background:#fafbfc}
+  tr:last-child td{border-bottom:none}
+  .lvl{font-weight:700;padding:2px 9px;border-radius:6px;font-size:12px;white-space:nowrap}
+  .lvl.hi{background:#fde8ec;color:var(--hi)}
+  .lvl.mid{background:#fef3e0;color:#c97e08}
+  .lvl.lo{background:#eef1f5;color:#6b7488}
+  /* kpi */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .kpi{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .k{font-size:12px;color:var(--muted)}
+  .kpi .v{font-size:20px;font-weight:700;margin-top:3px}
+  .kpi .c{font-size:11px;color:var(--muted);margin-top:2px}
+  .list{margin:0;padding-left:18px}
+  .list li{margin:6px 0;font-size:14px}
+  .pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:20px;background:#eafaf7;color:#0d8f82;margin:2px 4px 2px 0}
+  .note{font-size:12.5px;color:var(--muted);background:#fff8e9;border:1px solid #f3e2b6;border-radius:10px;padding:10px 14px;margin-top:14px}
+  /* icp */
+  .icp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .icp-card{border:1px solid var(--line);border-radius:13px;padding:16px 17px;background:#fafbfc}
+  .icp-tag{font-weight:700;font-size:14.5px;color:var(--accent);margin-bottom:9px}
+  .icp-row{font-size:13.5px;margin:6px 0;line-height:1.55}
+  .icp-row b{color:var(--ink);margin-right:5px}
+  /* media + last3 */
+  .media{display:flex;flex-direction:column;gap:10px}
+  .m-item{border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:#fafbfc}
+  .m-title{font-weight:600;font-size:14.5px}
+  .m-meta{font-size:12px;color:var(--muted);margin-top:3px}
+  .m-meta a{color:var(--accent);text-decoration:none}
+  .last3{background:linear-gradient(135deg,#fff5f6,#fef6ec);border:1px solid #f6d9dd;border-radius:14px;padding:18px 20px}
+  .l3-item{border-left:3px solid var(--hi);padding:6px 0 6px 14px;margin:10px 0}
+  .l3-date{font-size:12px;font-weight:700;color:var(--hi)}
+  .l3-pillar{font-size:11px;background:#fde8ec;color:var(--hi);padding:1px 8px;border-radius:20px;margin-left:6px}
+  .l3-action{font-size:14px;margin-top:2px}
+  .l3-ev{font-size:12px;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 id="h-title">产品 · 海外增长调研</h1>
+    <div class="meta" id="h-meta"></div>
+  </header>
+
+  <section>
+    <h2><span class="dot"></span>一句话结论</h2>
+    <div class="summary" id="s-summary"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>五大板块总览</h2>
+    <div class="pillars" id="s-pillars"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>增长时间线</h2>
+    <div class="tl" id="s-timeline"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>社媒平台矩阵（品牌自有 vs 投放）</h2>
+    <table id="s-social">
+      <thead><tr><th>平台</th><th>品牌自有 (Organic)</th><th>投放 (Paid)</th><th>证据 / 资料</th><th>强度</th><th>启示</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="note" id="s-social-note"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>KOL / PR 亮点</h2>
+    <div class="summary" id="s-kolpr-note"></div>
+    <ul class="list" id="s-kolpr"></ul>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>社区 / 社群运营</h2>
+    <div class="summary" id="s-comm-note"></div>
+    <ul class="list" id="s-comm"></ul>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>广告投放</h2>
+    <div class="summary" id="s-paid-note"></div>
+    <ul class="list" id="s-paid"></ul>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>SEO / GEO 评分卡</h2>
+    <div class="summary" id="s-seo-note2"></div>
+    <h3 style="font-size:14px;margin:14px 0 8px;color:var(--muted)">SEO</h3>
+    <div class="grid" id="s-seo"></div>
+    <h3 style="font-size:14px;margin:18px 0 8px;color:var(--muted)">GEO（生成式引擎优化）</h3>
+    <div class="grid" id="s-geo"></div>
+    <div class="note" id="s-seo-note"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>公开视频 & 访谈（强制采集）</h2>
+    <div class="media" id="s-media"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>近三个月增长动作</h2>
+    <div class="last3" id="s-last3"></div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>可复用的增长启示</h2>
+    <ul class="list" id="s-takeaways"></ul>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>理想客户画像（ICP）</h2>
+    <div class="icp-grid" id="s-icp"></div>
+    <div class="note" id="s-icp-note"></div>
+  </section>
+
+  <footer id="s-footer"></footer>
+</div>
+
+<script>
+/* =========================================================================
+   填充说明（Claude 在产出报告时修改这个 REPORT 对象即可）：
+   - product / domain / market / date：基础信息
+   - summary：一句话结论
+   - timeline[]：{date, phase:1-4, title, detail, channel}
+   - pillars：五大板块总览 {social,kol_pr,community,paid,seo_geo}，每项 {note, level:'hi'|'mid'|'lo'}
+   - social.matrix[]：社媒平台矩阵 {platform, owned, paid, evidence, level, insight}
+   - kol_pr / community / paid：{note, items:[]}
+   - seo_geo：{note, seo:{...}, geo:{...}}，值用 {value,conf}；conf=信号来源/置信度
+   - publicMedia[]：{title,type,source,url,date}
+   - last3months[]：{date, pillar, action, evidence}
+   - takeaways[]：字符串启示
+   - icp[]：理想客户画像，建议 3 条，每条 {tag, who, pain, why, source}；icpNote 标注产品官方如何公开定义 ICP（如有）
+   下方为示例占位数据，请整体替换为真实调研结果。
+   ========================================================================= */
+const REPORT = {
+  product: "示例产品 ExampleSaaS",
+  domain: "example.com",
+  market: "全球 / 北美优先",
+  date: "2026-07-22",
+  summary: "（一句话结论：该产品如何靠 XX 渠道完成海外冷启动，并在 XX 阶段通过 XX 实现规模化。）",
+
+  pillars: {
+    social:    {note:"社媒全覆盖 X/Reddit/FB/IG/TikTok，自有内容 + 投放并行。", level:"hi"},
+    kol_pr:    {note:"YouTube/TikTok KOL + TechCrunch/Forbes PR 双轮驱动。", level:"hi"},
+    community: {note:"自有社区 + 第三方 sub 双阵地，模板生态留存。", level:"mid"},
+    paid:      {note:"Meta/TikTok/Google 广告库可见，信息流 + 再营销。", level:"mid"},
+    seo_geo:   {note:"SEO 护城河成形，GEO 在 AI 答案中稳定出现。", level:"hi"}
+  },
+
+  timeline: [
+    {date:"20XX-01", phase:1, title:"Product Hunt 首发", detail:"当日排名 #X，获得首批 XX 名用户。", channel:"Launch"},
+    {date:"20XX-06", phase:2, title:"首批 KOL 评测出现", detail:"YouTube 科技博主 XX 发布测评。", channel:"KOL"},
+    {date:"20XX-12", phase:3, title:"Series A 融资 PR", detail:"TechCrunch / Forbes 报道。", channel:"PR"},
+    {date:"20XX+2", phase:4, title:"SEO/GEO 护城河成形", detail:"品类词稳定前 10，AI 答案稳定推荐。", channel:"SEO"}
+  ],
+
+  social: {
+    matrix: [
+      {platform:"X (Twitter)", owned:"官方号 + 创始人号日更，Thread 发布产品更新。", paid:"X Ads 关键词/对话广告（可见度低）。", evidence:"公开帖、创始人 Thread", level:"hi", insight:"创始人个人 IP 是 X 上最大杠杆。"},
+      {platform:"Reddit", owned:"官方 sub r/X + 行业 sub 专业回答，做 AMA。", paid:"Reddit Ads 目标 sub 内投。", evidence:"AMAs、评论、Reddit Ads 库", level:"mid", insight:"用专业回答换信任，不硬广。"},
+      {platform:"Facebook", owned:"品牌主页 + 官方 Group 运营。", paid:"Meta Ad Library 信息流广告。", evidence:"主页、Group、Meta Ad Library", level:"lo", insight:"FB 非主阵地，Group 做留存。"},
+      {platform:"Instagram", owned:"官方 IG + Reels 短教程/幕后。", paid:"Meta Ad Library 中 IG 广告创意。", evidence:"IG 帖子、Reel、Meta Ad Library", level:"mid", insight:"Reels 吃自然推荐，性价比高。"},
+      {platform:"TikTok", owned:"官方 TikTok + #话题挑战。", paid:"TikTok Creative Center 信息流 + 达人投流。", evidence:"官方视频、#话题、TikTok Creative Center", level:"hi", insight:"话题挑战 + 达人投流引爆。"}
+    ]
+  },
+  socialNote:"社媒平台矩阵须同时填「品牌自有」与「投放」两栏；投放信息来自各平台广告库（Meta/TikTok/Google/LinkedIn/Reddit/X）。",
+
+  kol_pr: {
+    note:"早期押注垂类中小博主做信任背书，融资节点集中做 PR。",
+    items:[
+      "YouTube：博主 XX 的测评（播放 XX）是早期最大单一流量来源。",
+      "TikTok：达人 XX 的种草视频（播放 XX）带来爆发。",
+      "Newsletter：被 TLDR / SaaS Weekly 收录，精准创业者流量。",
+      "Podcast：创始人做客 My First Million，建立创始人人设。",
+      "PR：融资节点 TechCrunch / Forbes 集中报道，放大品牌词搜索。"
+    ]
+  },
+
+  community: {
+    note:"自有社区 + 第三方 sub 双阵地，模板生态让用户替你卖。",
+    items:[
+      "官方 Discord/Slack 活跃，官方不接管、靠用户互助。",
+      "r/X 第三方 sub 35 万+ 成员，UGC 与模板自发传播。",
+      "Ambassador 计划：头部用户年入 $2M+（模板分成）。",
+      "G2/Capterra 高评分，评论区官方积极回应。"
+    ]
+  },
+
+  paid: {
+    note:"Meta/TikTok/Google 广告库可见，信息流 + 再营销组合。",
+    items:[
+      "Meta Ad Library：多版信息流创意（功能演示 + 用户证言）。",
+      "TikTok Creative Center：短平快达人混剪投流。",
+      "Google Search Ads：品牌词 + 品类词防守。",
+      "再营销：访客再营销、弃单召回。"
+    ]
+  },
+
+  seo_geo: {
+    note:"无 Ahrefs/Semrush 时以公开信号估算，每项标注置信度。",
+    seo: {
+      "自然流量量级":{value:"Mid", conf:"similarweb 估算，置信中"},
+      "自然关键词数":{value:"~Xk", conf:"site: 索引 + 外部提及，置信低"},
+      "核心品类词排名":{value:"前 10", conf:"抽样 3 词搜索，置信中"},
+      "外链/提及":{value:"Xk+", conf:'"品牌"-site 外部提及，置信低'},
+      "域名权威 DR":{value:"~XX", conf:"第三方文章快照，置信低"},
+      "内容覆盖":{value:"高", conf:"博客+对比页+文档，置信中"}
+    },
+    geo: {
+      "AI 推荐度":{value:"高", conf:'提问"best X tool"被 ChatGPT/Perplexity 推荐，置信中'},
+      "AI Overview 引用":{value:"是", conf:"Google AI Overview 出现，置信低"},
+      "GEO 新鲜度":{value:"稳定", conf:"近 3 月多次被新榜单推荐，置信中"}
+    }
+  },
+  seoNote:"以上 SEO/GEO 数字均来自公开信号估算，非 Ahrefs/Semrush 权威数据。建议接入 SEO 工具获取精确值。",
+
+  publicMedia: [
+    {title:"创始人 XX 访谈（Podcast）", type:"播客访谈", source:"My First Million", url:"", date:"20XX-XX"},
+    {title:"产品 2.0 发布 Demo", type:"产品视频", source:"官方 YouTube", url:"", date:"20XX-XX"},
+    {title:"大会主题演讲", type:"会议演讲", source:"SaaS Open", url:"", date:"20XX-XX"},
+    {title:"KOL XX 深度测评", type:"第三方测评", source:"YouTube", url:"", date:"20XX-XX"}
+  ],
+
+  last3months: [
+    {date:"2026-05", pillar:"社媒", action:"TikTok 发起 #XX 挑战赛，官方投流放大。", evidence:"TikTok Creative Center 新创意"},
+    {date:"2026-06", pillar:"KOL/PR", action:"完成 $XXM 新一轮融资，TechCrunch 报道。", evidence:"TechCrunch 20XX-06 文章"},
+    {date:"2026-07", pillar:"社区", action:"上线 Ambassador 2.0 计划，提升分成比例。", evidence:"官方博客公告"},
+    {date:"2026-07", pillar:"SEO/GEO", action:"新增 12 个『X vs Y』对比页，GEO 推荐上升。", evidence:"site: 索引新增 + AI 答案观察"}
+  ],
+
+  takeaways: [
+    "冷启动靠社区（PH + HN + 第三方 sub）而非付费，控制 CAC。",
+    "融资节点集中做 PR，放大品牌词搜索与信任。",
+    "'X vs Y' 对比页 + GEO 是自然流量与 AI 推荐的双金矿。",
+    "社媒平台矩阵须同时看「自有」与「投放」，两者打法不同。",
+    "KOL 选垂类中小博主做信任背书，比大博主 ROI 更高。"
+  ],
+
+  icp: [
+    {tag:"① 个人极客 / 学生 / 创作者（Prosumer）", who:"学生、创作者、freelancer、生产力爱好者。", pain:"工具碎片化，想要可定制的第二大脑但不愿写代码。", why:"All-in-one + 模板 + 低代码；B2C2B 漏斗顶端。", source:"官方信源（如 Lenny's Podcast / Colossus Inside Notion）。"},
+    {tag:"② B2C2B 内部 Champion / 小团队", who:"爱上产品后带入团队的知识工作者 / EPD 楔形。", pain:"团队工具拼凑，缺统一 workspace。", why:"自下而上 adoption，Champion 内部扩散，CAC 趋零。", source:"官方/调研信源。"},
+    {tag:"③ 规模化期企业客户（Enterprise）", who:"中大型企业，年付 $50 万+，含 Fortune 500。", pain:"需统一平台 + 治理 + 现成解决方案。", why:"口碑长上来后接住；要『乐高盒子』而非散装积木。", source:"官方/调研信源。"}
+  ],
+  icpNote:"三个 ICP 对应『个人 → 团队 → 企业』漏斗式增长；如已知产品官方对 ICP 的表述（公开演讲/访谈），在此标注信源。"
+};
+
+/* ---------- 渲染 ---------- */
+const $ = id => document.getElementById(id);
+const lvlMap = {hi:"高", mid:"中", lo:"低"};
+
+$("h-title").textContent = REPORT.product + " · 海外增长调研";
+$("h-meta").innerHTML =
+  `<span><b>域名</b> ${REPORT.domain}</span>` +
+  `<span><b>市场</b> ${REPORT.market}</span>` +
+  `<span><b>调研日期</b> ${REPORT.date}</span>`;
+$("s-summary").textContent = REPORT.summary;
+
+const pillarNames = {social:"① 新媒体/社媒", kol_pr:"② KOL/PR", community:"③ 社区/社群", paid:"④ 广告投放", seo_geo:"⑤ SEO/GEO"};
+$("s-pillars").innerHTML = Object.entries(REPORT.pillars).map(([k,v])=>`
+  <div class="pcard">
+    <div class="ph"><span>${pillarNames[k]||k}</span><span class="lvl ${v.level}">${lvlMap[v.level]||v.level}</span></div>
+    <div class="pn">${v.note||""}</div>
+  </div>`).join("");
+
+const phaseName = {1:"冷启动期",2:"验证期",3:"扩张期",4:"规模化期"};
+$("s-timeline").innerHTML = (REPORT.timeline||[]).map(t=>`
+  <div class="tl-item p${t.phase}">
+    <div class="tl-date">${t.date} · ${phaseName[t.phase]||""}</div>
+    <div class="tl-title">${t.title}<span class="tag">${t.channel||""}</span></div>
+    <div class="tl-detail">${t.detail||""}</div>
+  </div>`).join("");
+
+$("s-social").querySelector("tbody").innerHTML = (REPORT.social.matrix||[]).map(r=>`
+  <tr>
+    <td><b>${r.platform}</b></td>
+    <td>${r.owned||"—"}</td>
+    <td>${r.paid||"—"}</td>
+    <td>${r.evidence||""}</td>
+    <td><span class="lvl ${r.level}">${lvlMap[r.level]||r.level}</span></td>
+    <td>${r.insight||""}</td>
+  </tr>`).join("");
+$("s-social-note").textContent = REPORT.socialNote || "";
+
+function fillList(noteId, listId, obj){
+  if(obj && obj.note) $(noteId).textContent = obj.note;
+  $(listId).innerHTML = (obj && obj.items ? obj.items : []).map(x=>`<li>${x}</li>`).join("");
+}
+fillList("s-kolpr-note","s-kolpr", REPORT.kol_pr);
+fillList("s-comm-note","s-comm", REPORT.community);
+fillList("s-paid-note","s-paid", REPORT.paid);
+
+if(REPORT.seo_geo && REPORT.seo_geo.note) $("s-seo-note2").textContent = REPORT.seo_geo.note;
+$("s-seo").innerHTML = Object.entries((REPORT.seo_geo&&REPORT.seo_geo.seo)||{}).map(([k,v])=>`
+  <div class="kpi"><div class="k">${k}</div><div class="v">${v.value}</div><div class="c">${v.conf||""}</div></div>`).join("");
+$("s-geo").innerHTML = Object.entries((REPORT.seo_geo&&REPORT.seo_geo.geo)||{}).map(([k,v])=>`
+  <div class="kpi"><div class="k">${k}</div><div class="v">${v.value}</div><div class="c">${v.conf||""}</div></div>`).join("");
+$("s-seo-note").textContent = REPORT.seoNote || "";
+
+$("s-media").innerHTML = (REPORT.publicMedia||[]).map(m=>`
+  <div class="m-item">
+    <div class="m-title">${m.title}</div>
+    <div class="m-meta">${m.type||""} · ${m.source||""}${m.date?(" · "+m.date):""}${m.url?(' · <a href="'+m.url+'" target="_blank">链接</a>'):""}</div>
+  </div>`).join("");
+
+$("s-last3").innerHTML = (REPORT.last3months||[]).map(x=>`
+  <div class="l3-item">
+    <div class="l3-date">${x.date}<span class="l3-pillar">${x.pillar||""}</span></div>
+    <div class="l3-action">${x.action||""}</div>
+    <div class="l3-ev">证据：${x.evidence||"—"}</div>
+  </div>`).join("");
+
+$("s-takeaways").innerHTML = (REPORT.takeaways||[]).map(x=>`<li>${x}</li>`).join("");
+
+$("s-icp").innerHTML = (REPORT.icp||[]).map(c=>`
+  <div class="icp-card">
+    <div class="icp-tag">${c.tag}</div>
+    <div class="icp-row"><b>画像</b> ${c.who||""}</div>
+    <div class="icp-row"><b>痛点</b> ${c.pain||""}</div>
+    <div class="icp-row"><b>为什么选它</b> ${c.why||""}</div>
+    <div class="icp-row"><b>官方信源</b> ${c.source||""}</div>
+  </div>`).join("");
+$("s-icp-note").textContent = REPORT.icpNote || "";
+
+$("s-footer").textContent = "由 lekiw-product-growth-research skill 生成 · 数据为公开信号估算，精确值建议接入 Ahrefs/Semrush";
+</script>
+</body>
+</html>
