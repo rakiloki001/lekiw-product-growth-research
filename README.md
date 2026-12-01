@@ -32,17 +32,46 @@ Plus three mandatory cross-cutting sections: a **growth timeline** (cold-start �
 
 ## Install
 
-Works with any host that loads the Agent Skills format (a folder with `SKILL.md`).
+Works with any host that loads the Agent Skills format (a folder with `SKILL.md`). Pick your host below.
 
-**WorkBuddy** — copy into the user skills directory:
+### 1. Codex (CLI / IDE extension / app) — recommended
 
+Clone into your **user skills directory**:
+
+```bash
+git clone https://github.com/rakiloki001/lekiw-product-growth-research.git ~/.agents/skills/lekiw-product-growth-research
 ```
-~/.workbuddy/skills/lekiw-product-growth-research/
+
+For a team / repo-only install, clone into `<repo-root>/.agents/skills/lekiw-product-growth-research` and commit it. Codex auto-detects new skills; restart if it doesn't show up. Invoke explicitly with `$lekiw-product-growth-research` (or browse with `/skills`), or just ask naturally — Codex selects it when the task matches the `description`.
+
+Official docs: https://developers.openai.com/codex/customization/overview
+
+### 2. Claude Code
+
+Clone into your personal skills directory:
+
+```bash
+git clone https://github.com/rakiloki001/lekiw-product-growth-research.git ~/.claude/skills/lekiw-product-growth-research
 ```
 
-**Claude Code / other skills-compatible hosts** — copy into the host's skills directory (e.g. `~/.claude/skills/`), then restart the session so the skill is discovered.
+Restart the session. Invoke with `/lekiw-product-growth-research`, or let Claude select it automatically from the `description`. For a team, put it in `<repo-root>/.claude/skills/` and commit. Other skills-compatible hosts use the same pattern: drop the folder into their skills directory.
 
-Optional dependencies (the skill degrades gracefully without them):
+Official docs: https://docs.claude.com/en/docs/claude-code/skills
+
+### 3. WorkBuddy
+
+Clone (or copy) into the WorkBuddy user skills directory:
+
+```bash
+git clone https://github.com/rakiloki001/lekiw-product-growth-research.git ~/.workbuddy/skills/lekiw-product-growth-research
+```
+
+Restart the session, then ask naturally (e.g. 「研究一下 Notion 的海外增长」) to trigger the skill.
+
+### Requirements
+
+The skill is a workflow/methodology layer — the host agent must have **web search and web fetch** capabilities; it does not bundle its own search engine. Optional dependencies (it degrades gracefully without them):
+
 - `python` (for `scripts/build_queries.py` query generation)
 - Playwright with system Chrome (fallback for JS-rendered pages; WebFetch covers most cases)
 
