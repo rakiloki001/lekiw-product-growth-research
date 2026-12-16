@@ -25,8 +25,9 @@
 - **运营动作**：模板 / 插件生态、ambassador / advocate 计划、UGC 征集、官方 AMA、meetup / 线下活动、用户故事征集。
 
 ### 4. 广告投放（Paid）
+> **强制**：这一板块必须按 `references/paid-ads-mandatory.md` 的检查清单逐平台跑完；写「未检到」之前要答清「Meta 广告库 / 第三方情报站 / 同开发者其它产品 / Google Ads Transparency 查了吗」。抓不到一手素材 ≠ 没投放。
 - **平台覆盖**：Meta（FB/IG）、Google、TikTok、LinkedIn、Reddit、X、YouTube 预贴片。
-- **信号来源（公开）**：Meta Ad Library、Google Ads Transparency、TikTok Creative Center、LinkedIn Ad Library、Reddit Ads、X Ads（部分可见）。
+- **信号来源（公开）**：Meta Ad Library、Google Ads Transparency、TikTok Creative Center、LinkedIn Ad Library、Reddit Ads、X Ads（部分可见）；以及第三方情报站（stringers.io、trycrush.ai/ad-library）、同开发者其它产品、AppInsider paid%、评论里的广告原话。
 - **采集点**：广告创意主题、着陆页、定向线索（受众/地区/语言）、投放节奏、是否与 KOL/PR 联动。
 
 ### 5. SEO / GEO

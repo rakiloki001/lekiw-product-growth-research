@@ -113,14 +113,18 @@
 
 ---
 
-## 第 6 阶段：广告投放（付费全平台）
+## 第 6 阶段：广告投放（付费全平台 — 强制，见 `paid-ads-mandatory.md`）
 - `Meta Ad Library {name}`
+- `"{name}" Meta ads library` / `site:stringers.io {name}` / `site:trycrush.ai/ad-library {name}`
 - `Google Ads Transparency {name}`
 - `TikTok Creative Center {name}`
 - `LinkedIn Ad Library {name}`
 - `{name} reddit ads`
 - `{name} youtube ads` / `{name} pre-roll`
 - `{name} paid acquisition` / `{name} performance marketing`
+- `AppInsider {name}` / `{name} where downloads come from` （Paid % 间接证据）
+- `{name} ads one after another` （评论里的广告抱怨，AppBrain Comments 区）
+- `{name} anuncio` / `{name} publicidad` / `{name} patrocinado` （西语区投放词，其它语言同理）
 
 ---
 

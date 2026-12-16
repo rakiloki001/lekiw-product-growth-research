@@ -85,8 +85,15 @@ Accept from the user (ask only if genuinely missing and blocking):
 
 ## Workflow
 
-Follow the phases in order. Load `references/search-queries.md` and `references/channel-framework.md` into
-context at the start — they hold the per-phase query recipes and the five-pillar taxonomy used to classify findings.
+Follow the phases in order. Load `references/search-queries.md`, `references/channel-framework.md`, and
+**`references/evidence-sourcing.md`** into context at the start — they hold the per-phase query recipes, the
+five-pillar taxonomy used to classify findings, and the **evidence-sourcing/link standard** (mandatory: every
+traceable claim must carry a clickable source link; see below).
+**`references/paid-ads-mandatory.md`** is ALSO loaded at the start — the **paid-ads mandatory checklist**:
+never close the "投放 / Paid" pillar (or a per-platform paid column) with a one-line "未检到" until that
+checklist has been run (see Phase 3 & Phase 6 and Hard rules below). If the deliverable is a 小红书文案 (user writes
+in the lekiw / #lekiw series), ALSO load **`references/xhs-copy-style.md`** — it is the user's codified copy
+style (template syntax, three-level highlights, de-AI rules, title formulas, ~500-word granularity).
 
 **Optional entry — batch competitor scan:** If the request is a horizontal multi-product scan (compare landing
 pages / pricing / blogs across rivals), load `references/competitor-scan.md` and run it first. It uses only
@@ -109,10 +116,15 @@ YouTube, review aggregators. Build a **chronological timeline** of channel adopt
 ### Phase 3 — 新媒体 / 内容 / 社媒（platform breakdown — required, two dimensions each）
 For **each** of X (Twitter), Reddit, Facebook, Instagram, TikTok, find BOTH:
 - **品牌自有 (Organic)**：官方号、创始人号、内容主题/频率/形式（图文/视频/Reels/Thread/直播）。
-- **投放 (Paid)**：what ads it ran — pull from public ad libraries (Meta Ad Library, TikTok Creative Center,
-  Google Ads Transparency, LinkedIn Ad Library, Reddit Ads, X Ads). Note creative themes, landing pages, targeting.
-Fill the **social-platform matrix** with both columns per platform. Never leave the "paid" column blank without
-stating "未检到公开广告".
+- **投放 (Paid)**：what ads it ran — **mandatory checklist, see `references/paid-ads-mandatory.md`**.
+  Pull from the public ad libraries (Meta Ad Library — search is free & needs no login, IG ads filter via
+  `Platform=Instagram`; TikTok Creative Center; Google Ads Transparency; LinkedIn Ad Library; Reddit Ads; X Ads),
+  plus third-party mirrors (stringers.io, trycrush.ai/ad-library), sibling products from the same
+  developer/company, AppInsider paid-% model, and review complaints. Note creative themes, landing pages, targeting.
+Fill the **social-platform matrix** with both columns per platform. **Never** close the "paid" column with a
+one-line "未检到公开广告" — you must first answer: Meta Ad Library searched? third-party mirrors searched?
+same-developer sibling products searched? Google Ads Transparency searched? If not, go back and check.
+If no first-hand creative can be fetched, write "未取到一手素材，但有 X/Y 间接证据（待核实）" and list what was checked.
 
 ### Phase 4 — KOL / PR
 Identify tech-media coverage (TechCrunch/Forbes/Bloomberg), YouTube/TikTok reviewers, newsletter features,
@@ -161,10 +173,36 @@ and execute the printed per-phase queries. Example:
    - `icp[]`: ideal customer profiles (3 suggested) — each `{tag, who, pain, why, source}`; `icpNote` records how the product's own team has publicly described its ICP (speeches/interviews), if found.
 2. Keep evidence honest: single-source → "待核实"; 2+ independent → "较可信";
    missing channels/platforms → "未检到公开活动/广告". Do not fill matrices with guesses.
+   Apply `references/evidence-sourcing.md`: every row/item carries its source URL (and mirror where relevant),
+   social rows use single-content links, contest/event rows use work-showcase links, SEO rows use specific
+   article URLs with data windows. Add a final "证据清单（可回链）" block to non-HTML deliverables.
 3. Render the resulting HTML in the browser preview and present it to the user.
 
 ## Hard rules
 
+- **English-first sourcing. Non-negotiable.** Every research starts with English queries and English primary sources
+  (English Wikipedia / Know Your Meme / TechCrunch / Forbes / CNN / The Conversation / NY Mag / Reuters / official
+  English pages / ad libraries). Chinese sources (百度百科, 头条, 搜狐, 界面, 36氪…) are **supplementary only** —
+  for phenomena the English web doesn't cover, or as cross-check. Never let a whole conclusion rest on Chinese-only
+  sources. Also always verify a meme/trend's **platform + original language + first-posting account** before
+  labelling it "TikTok North America" vs 中文互联网 — misattributing a Chinese-internet meme to TikTok NA is a hard
+  fail. (Learned 2026-12-14; see `references/evidence-sourcing.md` §0.)
+- **EVERY traceable claim gets a clickable link (see `references/evidence-sourcing.md`).** Non-negotiable.
+  - Social posts / UGC: give the **single-content direct link** (`.../@user/video/<ID>`), not just the account
+   主页; pair with a mirror link when the platform is blocked (urlebird workflow in the reference).
+  - Campaign / contest / event works: give the **work showcase page link** and the official event hub; if no
+    public showcase exists, say so explicitly — never pad with unrelated content.
+  - SEO / high-authority blogs / third-party data: give the **specific article URL + data window**, and list
+    conflicting figures side by side with their URLs instead of picking one.
+  - Label every item A (clickable primary link) / B (single-source or interested party → 待核实) / C (未检到).
+  - **Never invent a URL.** Prefer "未检到公开链接" over a plausible-looking fake link. The user clicks these.
+- **Paid ads is a mandatory check — "未检到" is not an allowed shortcut (see `references/paid-ads-mandatory.md`).**
+  Before writing "no ads / 未检到" for any platform or for the paid pillar, you must have run: Meta Ad Library
+  (search is free, no login) → third-party mirrors (stringers.io, trycrush.ai/ad-library) → same-developer
+  sibling products → Google Ads Transparency → AppInsider Paid % / review complaints. Record what you checked,
+  what you saw, and why nothing was found. "Couldn't fetch first-hand creative" ≠ "didn't run ads".
+  Counter-example: Tressy (2026-12-14) was marked "未检到" while AppInsider showed Paid (ads) 15% and AppBrain
+  carried 4 verbatim reviews complaining about ads. Leaving the paid column as one line is a delivery failure.
 - **No fabricated metrics.** SEO/GEO/PR numbers are estimates from public signals; always label confidence and
   recommend connecting Ahrefs/Semrush (and ad libraries) for precision.
 - **Social matrix is two-dimensional** — for every platform list BOTH brand-owned activity AND paid ads.

@@ -23,6 +23,9 @@ Plus three mandatory cross-cutting sections: a **growth timeline** (cold-start �
 ├── references/
 │   ├── channel-framework.md        # Five-pillar taxonomy + social-platform matrix + scorecard
 │   ├── search-queries.md           # Per-phase search query recipes + field-verified techniques
+│   ├── evidence-sourcing.md        # Evidence-sourcing & link standard (English-first, A/B/C levels)
+│   ├── paid-ads-mandatory.md       # Mandatory paid-ads checklist (run before writing "未检到")
+│   ├── xhs-copy-style.md           # Xiaohongshu copy style (optional, #lekiw series)
 │   └── competitor-scan.md          # Optional batch module: horizontal multi-product scan
 ├── scripts/
 │   └── build_queries.py            # Generates the full query plan for any product (optional)
@@ -91,12 +94,17 @@ The skill runs Phase 0 (product identification) through Phase 9 (last-90-days ac
 
 - **No fabricated metrics.** Every SEO/GEO/PR number is a public-signal estimate labeled with confidence (`待核实` / `较可信`). Missing channels are reported as `未检到公开活动` — never guessed.
 - **The social matrix is two-dimensional.** For every platform, both what the brand *posted* and what it *advertised*. The paid column is where most teardowns go blind.
-- **Negative findings are findings.** "No ad-library records at all" is usually the answer — the report then asks *where the money actually went*.
+- **"Not detected" must be earned.** Before anything is reported as `未检到`, the mandatory paid-ads checklist (`references/paid-ads-mandatory.md`) must be run: Meta Ad Library (free, no login) → third-party mirrors (stringers.io, trycrush.ai/ad-library) → same-developer sibling products → Google Ads Transparency → AppInsider Paid % / review complaints. "Couldn't fetch first-hand creative" ≠ "didn't run ads". Only then does the report ask *where the money actually went*.
 - **Field-tested collection tricks baked in**: Product Hunt launch-history URLs that bypass anti-scraping, sitemap.xml pagination for programmatic-SEO scale, `llms.txt`/robots.txt as one-glance GEO infrastructure signals, recruiting JDs as first-party GTM evidence for consumer apps, third-party traffic estimates always annotated with their data window.
 
 ## B2C Adaptation Rules Included
 
 Learned from consumer-app teardowns (AI companion / fiction / music apps): user-layer segmentation instead of firmographics, market-by-market GTM matrix, revenue-vs-download decoupling check, name-collision disambiguation, and local-language press mining (e.g. Korean investigative TV shows as a PR event source).
+
+## Changelog
+
+- **2026-12-15** — Mandatory paid-ads checklist (`references/paid-ads-mandatory.md`): the paid pillar and every per-platform "paid" column can no longer be closed with a one-line `未检到`. Adds the escalation path (Meta Ad Library → third-party mirrors → same-developer sibling products → Google Ads Transparency → AppInsider paid% / review complaints), indirect-evidence fallbacks, confidence wording, and the Tressy counter-example.
+- **2026-12-14** — Evidence-sourcing standard (`references/evidence-sourcing.md`): English-first sourcing, clickable source link for every traceable claim, A/B/C evidence levels. Xiaohongshu copy style (`references/xhs-copy-style.md`) for #lekiw deliverables.
 
 ## License
 
